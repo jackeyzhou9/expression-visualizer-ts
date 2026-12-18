@@ -1,0 +1,31 @@
+{
+  "name": "expression-visualizer-ts",
+  "version": "1.0.0",
+  "description": "轻量级、无 Shadow DOM 隔离的 TypeScript + HTML 表达式可视化拖拽编辑器（基于 mathjs）",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mathjs": "^11.8.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/uuid": "^9.0.8",
+    "typescript": "^5.4.5",
+    "vite": "^5.4.0"
+  },
+  "keywords": [
+    "expression",
+    "visualizer",
+    "mathjs",
+    "typescript",
+    "drag-and-drop"
+  ],
+  "license": "MIT"
+}

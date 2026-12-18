@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expression Visualizer TS · 嵌入式演示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5f7fb;
+      color: #1e293b;
+      font: 13px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 28px 20px 48px;
+    }
+    .demo-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #475569;
+    }
+    .demo-seg {
+      display: inline-flex;
+      background: #edf1f7;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .demo-seg button {
+      border: none;
+      background: transparent;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .demo-seg button.on {
+      background: #fff;
+      color: #3b66f5;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+    }
+    .demo-select, .demo-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      font-size: 11.5px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .host-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 18px -8px rgba(15, 23, 42, .06);
+    }
+    .host-hd {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f5f7fa;
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .event-box {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #475569;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-wrap">
+    <div class="demo-bar">
+      <strong>模式</strong>
+      <div class="demo-seg" id="modeSeg">
+        <button type="button" class="on" data-mode="variable">触发限制（精简）</button>
+        <button type="button" data-mode="variableExpre">完整表达式</button>
+        <button type="button" data-mode="default">自由组合</button>
+      </div>
+
+      <select class="demo-select" id="presetSelect" title="切换示例表达式">
+        <option value="single">初始：ff == true</option>
+        <option value="nested">嵌套：(ff == true) and ((v2 &gt; v1) or (v5 == 10))</option>
+        <option value="arith">运算：(v2 &gt; v1) + (v5 == 10)</option>
+        <option value="func">函数：(v2 &gt; v1) and belong(v5, "10,20,30")</option>
+      </select>
+
+      <select class="demo-select" id="localeSelect" title="语言">
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant-HK">繁體中文</option>
+        <option value="en">English</option>
+      </select>
+
+      <button type="button" class="demo-btn" id="themeBtn">浅色</button>
+    </div>
+
+    <div class="host-card">
+      <div class="host-hd">Expression 1</div>
+      <div id="visualizerMount"></div>
+      <div class="event-box">expression-changed: <span id="eventLog"></span></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
